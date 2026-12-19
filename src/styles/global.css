@@ -373,3 +373,25 @@ body { background: var(--paper); color: var(--ink); }
   .lab-detail-block { min-height: 0; padding: 25px; }
   .lab-project-pagination { padding-bottom: 55px; }
 }
+
+
+/* Homepage Engineering Lab teaser */
+.lab-teaser-section { padding: 100px 0; background: radial-gradient(circle at 85% 20%, rgba(111,140,255,.13), transparent 30%), #101827; color: #f1f5ff; }
+.lab-teaser { display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; align-items: center; }
+.lab-teaser .eyebrow { color: #91a2c0; }
+.lab-teaser h2 { margin: 18px 0 18px; font-size: clamp(38px, 4.5vw, 56px); line-height: 1.05; letter-spacing: -.07em; }
+.lab-teaser h2 em { color: #a9f06b; font-family: Georgia, serif; font-weight: 400; }
+.lab-teaser-copy > p:not(.eyebrow) { max-width: 440px; color: #a3b0c5; font-size: 12px; line-height: 1.9; margin-bottom: 28px; }
+.lab-teaser .button-primary { background: #f1f5ff; color: #101827; border-radius: 999px; }
+.lab-teaser .button-primary span { color: #536fe1; }
+.lab-teaser-index { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; border-top: 1px solid #2d3a50; }
+.lab-teaser-index > span { display: grid; grid-template-columns: 28px 1fr; gap: 2px 8px; padding: 15px 0; border-bottom: 1px solid #2d3a50; color: #8292ae; font: 8px 'IBM Plex Mono', monospace; }
+.lab-teaser-index b { color: #f1f5ff; font: 600 12px 'DM Sans', sans-serif; }
+.lab-teaser-index small { grid-column: 2; color: #91a0b8; font: 9px 'DM Sans', sans-serif; }
+@media (max-width: 800px) {
+  .lab-teaser { grid-template-columns: 1fr; gap: 38px; }
+}
+@media (max-width: 520px) {
+  .lab-teaser-section { padding: 75px 0; }
+  .lab-teaser-index { grid-template-columns: 1fr; }
+}

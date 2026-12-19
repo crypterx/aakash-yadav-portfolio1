@@ -1,8 +1,11 @@
 name = "aakash-yadav-portfolio1"
+main = "./src/index.ts"
 compatibility_date = "2026-12-19"
 
 [assets]
 directory = "./dist"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
 
 [[d1_databases]]
 binding = "PROJECTS_DB"

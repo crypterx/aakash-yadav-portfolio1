@@ -92,7 +92,7 @@ import { site } from '../data/site';
                 <div><span>THE PROBLEM</span><p>{study.problem}</p></div>
                 <div><span>THE WORK</span><p>{study.work}</p></div>
               </div>
-              <div class="metric-row">{study.evidence.map(([value, label]) => <div class="metric"><strong>{value}</strong><span>{label}</span></div>)}</div>
+              {study.evidence.length > 0 ? <div class="metric-row">{study.evidence.map(([value, label]) => <div class="metric"><strong>{value}</strong><span>{label}</span></div>)}</div> : null}
               <p class="case-note">{study.note}</p>
             </div>
           </article>
@@ -130,9 +130,29 @@ import { site } from '../data/site';
       </div>
     </section>
 
+    <section class="lab-teaser-section">
+      <div class="section-shell lab-teaser">
+        <div class="lab-teaser-copy">
+          <p class="eyebrow">05 / ORIGINAL ENGINEERING BUILDS</p>
+          <h2>Seven systems.<br /><em>Real implementation work.</em></h2>
+          <p>Beyond client delivery, I have built reusable server-side GTM solutions connecting Firestore, Google Sheets, Vertex AI, Gemini and reCAPTCHA to practical marketing problems.</p>
+          <a class="button button-primary" href="/engineering-lab/" target="_blank" rel="noopener noreferrer">Explore the Engineering Lab <span>↗</span></a>
+        </div>
+        <div class="lab-teaser-index" aria-label="Seven original engineering projects">
+          <span>01 <b>Soteria</b><small>Secure metric aggregation</small></span>
+          <span>02 <b>Phoebe</b><small>Predictive intelligence</small></span>
+          <span>03 <b>Artemis</b><small>Customer data retrieval</small></span>
+          <span>04 <b>Apollo</b><small>Dynamic lead valuation</small></span>
+          <span>05 <b>Cerberus</b><small>Event quality signals</small></span>
+          <span>06 <b>Dioscuri</b><small>Context-aware AI integration</small></span>
+          <span>07 <b>Harpocrates</b><small>Privacy-aware value bidding</small></span>
+        </div>
+      </div>
+    </section>
+
     <section class="experience-section">
       <div class="section-shell section-pad experience-grid">
-        <div><p class="eyebrow">05 / PROFESSIONAL PROFILE</p><h2>Commercial thinking.<br /><em>Technical execution.</em></h2></div>
+        <div><p class="eyebrow">06 / PROFESSIONAL PROFILE</p><h2>Commercial thinking.<br /><em>Technical execution.</em></h2></div>
         <div class="experience-copy">
           <p>My work sits between marketing teams and technical implementation. I enjoy diagnosing why numbers disagree, tracing the event path, and turning that diagnosis into a fix that improves decision quality.</p>
           <p>My background spans performance marketing, analytics implementation, tracking and attribution across agency and B2B software environments. I bring a problem-solving mindset to work that needs both business context and technical execution.</p>
@@ -144,7 +164,7 @@ import { site } from '../data/site';
 
     <section id="contact" class="contact-section">
       <div class="section-shell contact-inner">
-        <p class="eyebrow">06 / LET'S TALK</p>
+        <p class="eyebrow">07 / LET'S TALK</p>
         <h2>Bring me the problem.<br />Let's build the <em>solution.</em></h2>
         <p>Open to relevant opportunities across Marketing Technology, Measurement Engineering, Tracking & Attribution, Marketing Analytics and Growth Engineering.</p>
         <div class="contact-actions">

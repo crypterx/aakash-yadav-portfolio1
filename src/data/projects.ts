@@ -82,5 +82,17 @@ export const engineeringProjects = [
     capabilities: ['AES-256 encrypted conversion payload', 'OIDC ID-token authentication', 'IAM-protected Cloud Function', 'Decrypted numeric value exposed to downstream sGTM tags', 'Google Ads conversion-value activation'],
     boundaries: 'The encryption origin, key provisioning and rotation, exact Cloud Functions generation, runtime IAM roles, failure handling and payload validation should be documented from the deployed implementation. The decrypted value is intentionally made available to downstream advertising tags; this design protects the value in the incoming tracking path, not from the destination platform.',
     colour: 'indigo'
+  },
+  {
+    slug: 'lead-signal-engine',
+    name: 'Lead Signal Engine',
+    category: 'Lead generation and conversion recovery',
+    short: 'Connect acquisition touchpoints, session context, lead identity and CRM outcomes so advertising platforms can optimise towards qualified business results.',
+    problem: 'Lead generation breaks when the click, browsing session, form submission and eventual CRM outcome are stored in separate systems. Marketing sees a form fill; sales sees a person; the ad platform sees an identifier. Without a durable lead key and a controlled feedback loop, qualified outcomes are lost or counted more than once.',
+    approach: 'A multi-source measurement strategy that captures click identifiers and session attribution at the point of conversion, assigns a persistent lead_id, resolves available first-party identifiers, and returns qualified CRM milestones through Google Ads Data Manager with explicit conversion and deduplication rules.',
+    role: 'Lead-generation measurement architecture spanning web tracking, server-side collection, CRM data and offline conversion feedback.',
+    capabilities: ['Session and campaign attribution persistence', 'lead_id and first-party user_id strategy', 'GCLID, GBRAID and WBRAID capture', 'Consent-aware email and phone matching', 'CRM lifecycle conversion recovery', 'Google Ads Data Manager activation', 'Duplicate prevention and reconciliation'],
+    boundaries: 'This is a strategy and reference architecture. Exact CRM schema, consent implementation, identity precedence, Data Manager connection and conversion action mapping must be adapted to each advertiser. IP address is treated as contextual or diagnostic data, not a durable person-level identity key.',
+    colour: 'cyan'
   }
 ] as const;

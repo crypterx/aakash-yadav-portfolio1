@@ -2,7 +2,7 @@ export const site = {
   name: 'Aakash Yadav',
   role: 'Marketing Technology & Measurement Engineer',
   email: 'eraakash@live.com',
-  linkedin: 'https://www.linkedin.com/in/tensorflow-aakash/details/certifications/',
+  linkedin: 'https://www.linkedin.com/in/tensorflow-aakash/',
   location: 'Gurugram, India',
   intro:
     'I build the systems that connect advertising investment, customer data, measurement and business outcomes. My work spans campaign economics, tracking infrastructure, attribution, CRM feedback and marketing automation.',

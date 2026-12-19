@@ -16,6 +16,7 @@ const projectIndex = engineeringProjects.findIndex((item) => item.slug === proje
 const previous = engineeringProjects[(projectIndex - 1 + engineeringProjects.length) % engineeringProjects.length];
 const next = engineeringProjects[(projectIndex + 1) % engineeringProjects.length];
 const isHarpocrates = project.slug === 'harpocrates';
+const isLeadSignal = project.slug === 'lead-signal-engine';
 ---
 <BaseLayout
   title={`${project.name} | Engg Solutions | Aakash Yadav`}
@@ -23,7 +24,102 @@ const isHarpocrates = project.slug === 'harpocrates';
 >
   <Header />
   <main class="lab-detail-page">
-    {isHarpocrates ? (
+    {isLeadSignal ? (
+      <>
+        <section class="lead-hero section-shell">
+          <a class="back-link" href="/engineering-lab/">← Back to Engg Solutions</a>
+          <div class="lead-hero-grid">
+            <div>
+              <p class="eyebrow"><span class="status-dot"></span> LEAD GENERATION / MEASUREMENT SYSTEM</p>
+              <p class="lead-kicker">FROM FIRST CLICK TO QUALIFIED REVENUE</p>
+              <h1>Lead signals<span>.</span></h1>
+              <p class="lead-hero-lede">A form submission is not the finish line. Connect the ad click, the browsing session, the person and the eventual CRM outcome, then return the right conversion signal to the platforms that funded the lead.</p>
+              <div class="lead-tags"><span>GCLID / GBRAID / WBRAID</span><span>SESSION ATTRIBUTION</span><span>CRM FEEDBACK</span><span>GOOGLE ADS DATA MANAGER</span></div>
+            </div>
+            <aside class="lead-value-card">
+              <span class="eyebrow">THE BUSINESS PROBLEM</span>
+              <strong>Marketing generates leads. Sales qualifies people. The measurement system must connect both.</strong>
+              <p>Without a shared lead key and reliable recovery process, optimisation can reward cheap form fills instead of leads that become customers.</p>
+              <span class="lead-card-foot"><i></i> CAPTURE → RESOLVE → QUALIFY → RETURN</span>
+            </aside>
+          </div>
+        </section>
+
+        <section class="lead-flow-section">
+          <div class="section-shell">
+            <div class="harp-section-head">
+              <div><p class="eyebrow">01 / THE FULL JOURNEY</p><h2>Keep the thread<br /><em>from click to CRM.</em></h2></div>
+              <p>Persist the context when the lead is created. Enrich it when sales works the record. Return meaningful milestones without treating every system event as a new person.</p>
+            </div>
+            <div class="lead-flow">
+              <article><span>01 / ACQUISITION</span><b>Ad click</b><small>GCLID · GBRAID · WBRAID<br/>UTMs · landing page</small></article>
+              <i>→</i>
+              <article><span>02 / EXPERIENCE</span><b>Website session</b><small>session_id · source/medium<br/>campaign · content · referrer</small></article>
+              <i>→</i>
+              <article class="lead-flow-highlight"><span>03 / CAPTURE</span><b>Lead record</b><small>lead_id · user_id<br/>email/phone where permitted</small></article>
+              <i>→</i>
+              <article><span>04 / QUALIFICATION</span><b>CRM lifecycle</b><small>Contacted · qualified<br/>booked · won / revenue</small></article>
+              <i>→</i>
+              <article class="lead-flow-output"><span>05 / FEEDBACK</span><b>Ad platform</b><small>Data Manager<br/>offline / enhanced conversions</small></article>
+            </div>
+            <div class="lead-principle"><b>Core principle</b><p>Do not rely on a future CRM export to reconstruct the original click. Capture the attribution and identity context at the moment the lead is created, then carry it forward with the lead record.</p></div>
+          </div>
+        </section>
+
+        <section class="section-shell lead-identity-section">
+          <div class="harp-section-head">
+            <div><p class="eyebrow">02 / IDENTITY AND ATTRIBUTION</p><h2>Different identifiers.<br /><em>Different jobs.</em></h2></div>
+            <p>These fields are complementary, not interchangeable. Store them with clear scope, timestamps, consent state and source provenance.</p>
+          </div>
+          <div class="lead-identity-grid">
+            <article><span>BUSINESS KEY</span><h3>lead_id</h3><p>A first-party unique ID created when the lead is accepted. Persist it in the form payload, backend and CRM. Use it to join later lifecycle events to the original lead.</p><small>STABLE LEAD RECORD KEY</small></article>
+            <article><span>PERSON KEY</span><h3>user_id</h3><p>An internal customer or account identifier when the person is known and the use is permitted. It can connect repeat sessions and CRM records, but should not be invented for anonymous visitors.</p><small>FIRST-PARTY IDENTITY</small></article>
+            <article><span>AD CLICK KEYS</span><h3>GCLID / GBRAID / WBRAID</h3><p>Capture available Google click identifiers at landing and preserve them with the lead. They support click-based conversion matching and should not be overwritten by later sessions.</p><small>PLATFORM MATCHING SIGNALS</small></article>
+            <article><span>SESSION CONTEXT</span><h3>session_id + attribution</h3><p>Store session and campaign context at conversion time: source, medium, campaign, ad content, landing page and timestamp. Keep first-touch and lead-creation touch distinct.</p><small>JOURNEY CONTEXT</small></article>
+            <article><span>FIRST-PARTY MATCH KEYS</span><h3>Email + phone</h3><p>Normalize values before hashing: trim and lowercase email; normalize phone to E.164. Hash only as required by the destination specification and send only where consent and policy allow.</p><small>CONSENT-AWARE MATCHING</small></article>
+            <article><span>NETWORK CONTEXT</span><h3>IP address</h3><p>Useful for security, fraud review and coarse diagnostics where lawful. It is shared, dynamic and can be affected by VPNs or proxies. Do not use IP alone to identify or merge people.</p><small>CONTEXT, NOT A PERSON KEY</small></article>
+          </div>
+        </section>
+
+        <section class="lead-crm-section">
+          <div class="section-shell lead-crm-grid">
+            <div><p class="eyebrow">03 / THE CRM RETURN LOOP</p><h2>Recover the outcome,<br/><em>not just the form fill.</em></h2><p>When sales updates a lead, the CRM becomes the source for downstream business milestones. The original lead_id ties those updates back to the acquisition record; retained click IDs and eligible first-party identifiers help the ad platform match the conversion.</p></div>
+            <div class="lead-lifecycle">
+              <div><span>01</span><b>New lead</b><small>Lead created, lead_id assigned, click and session context persisted.</small></div>
+              <div><span>02</span><b>Qualified lead</b><small>CRM confirms fit or intent. Send as a distinct conversion action if it is a meaningful optimisation milestone.</small></div>
+              <div><span>03</span><b>Booked / opportunity</b><small>Track a later stage only when it represents a distinct business outcome.</small></div>
+              <div><span>04</span><b>Closed won / value</b><small>Return final status and value when available, with currency and event time.</small></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-shell lead-dedupe-section">
+          <div class="harp-section-head">
+            <div><p class="eyebrow">04 / DATA MANAGER + DEDUPLICATION</p><h2>One business event.<br/><em>One controlled record.</em></h2></div>
+            <p>Data Manager is the transport and activation layer, not a substitute for clean CRM keys, event governance or consent controls.</p>
+          </div>
+          <div class="lead-dedupe-grid">
+            <article><span>01 / PREPARE</span><h3>Build a conversion record</h3><p>Map lead_id, conversion action, event timestamp, value and currency, available click identifiers, eligible hashed user-provided data and consent signals to the chosen Google Ads Data Manager destination schema.</p></article>
+            <article><span>02 / MATCH</span><h3>Use the best available signals</h3><p>Prefer the original click identifier when present. Use eligible enhanced-conversion-for-leads user-provided data as specified by Google. Preserve the provenance and capture time of every identifier.</p></article>
+            <article><span>03 / DEDUPE</span><h3>Define a canonical event key</h3><p>Maintain an internal unique key such as lead_id + conversion_action + lifecycle_event_id. Prevent repeated exports of the same CRM update and configure the destination's supported transaction or event deduplication fields.</p></article>
+            <article><span>04 / RECONCILE</span><h3>Close the feedback loop</h3><p>Log sent, accepted, rejected and unmatched records. Reconcile CRM stage counts against uploaded and platform-reported conversions. Retry transient failures without creating new conversion identities.</p></article>
+          </div>
+          <div class="lead-dedupe-note"><strong>Deduplication rule:</strong> a new CRM status is not automatically a duplicate of the original lead. A qualified-lead event and a closed-won event may both be valid if they are configured as distinct conversion actions. Duplicate prevention should stop the same milestone being uploaded twice, not erase legitimate progression through the funnel.</div>
+        </section>
+
+        <section class="lead-guardrails">
+          <div class="section-shell">
+            <p class="eyebrow">05 / IMPLEMENTATION GUARDRAILS</p>
+            <div class="lead-guardrail-grid">
+              <div><b>Capture once, persist properly</b><p>Write click IDs, session attribution and lead_id to the backend/CRM at lead creation. Browser storage alone is not a durable CRM data strategy.</p></div>
+              <div><b>Respect consent and purpose</b><p>Apply consent, regional privacy requirements, retention limits and platform policies before collecting or transmitting identifiers.</p></div>
+              <div><b>Keep identity deterministic</b><p>Use explicit first-party IDs and validated matching rules. Do not merge records solely because IP, device or approximate attributes happen to match.</p></div>
+              <div><b>Measure business outcomes</b><p>Optimise toward qualified and downstream outcomes when volume and latency support it. Keep raw leads available for operational reporting, not necessarily as the primary bidding signal.</p></div>
+            </div>
+          </div>
+        </section>
+      </>
+    ) : isHarpocrates ? (
       <>
         <section class="harp-hero section-shell">
           <a class="back-link" href="/engineering-lab/">← Back to Engg Solutions</a>

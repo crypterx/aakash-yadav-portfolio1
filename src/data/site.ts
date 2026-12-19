@@ -1,11 +1,11 @@
 export const site = {
   name: 'Aakash Yadav',
-  role: 'Marketing Analytics & MarTech Specialist | Tracking, Attribution & Growth',
+  role: 'Marketing Technology & Measurement Engineer',
   email: 'eraakash@live.com',
   linkedin: 'https://www.linkedin.com/in/tensorflow-aakash/details/certifications/',
   location: 'Gurugram, India',
   intro:
-    'I bring 4.5+ years of experience across marketing analytics, tracking and attribution, helping teams improve conversion data quality and make better growth decisions. I am interested in roles where marketing, data and technology meet.',
+    'I build the systems that connect advertising investment, customer data, measurement and business outcomes. My work spans campaign economics, tracking infrastructure, attribution, CRM feedback and marketing automation.',
   capabilities: [
     {
       number: '01',

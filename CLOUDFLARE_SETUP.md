@@ -1,45 +1,53 @@
 # Cloudflare portfolio backend
 
-The site remains an Astro static frontend deployed through Cloudflare Pages. The `functions/` directory adds Pages Functions APIs without requiring a separate server.
+The portfolio uses Astro for its frontend and Cloudflare Pages Functions for backend APIs. The first backend phase uses only Workers-compatible Pages Functions, D1 and KV. No R2 or paid add-on is required for this phase.
 
-## Initial bindings
+## Phase 1 resources
 
-Create these bindings in the Cloudflare Pages project under Settings → Functions:
+Create these resources in the Cloudflare dashboard:
 
-| Binding name | Resource | Purpose |
-| --- | --- | --- |
-| `PROJECTS_DB` | D1 database | Engineering Lab project registry |
-| `SITE_CACHE` | KV namespace | Cache project API responses |
-| `DOCUMENTS_BUCKET` | R2 bucket | Architecture diagrams and technical documents |
-| `EVENT_QUEUE` | Queue | Reserved for asynchronous processing in a later phase |
+| Resource | Name | Pages binding name | Purpose |
+| --- | --- | --- | --- |
+| D1 database | `aakash-portfolio` | `PROJECTS_DB` | Engineering Lab project registry |
+| KV namespace | `portfolio-cache` | `SITE_CACHE` | Cache project API responses |
 
-The health endpoint reports which bindings are connected. The projects API continues to return a static fallback until D1 is connected.
+In the Pages project, open **Settings → Functions → Bindings** (the exact dashboard labels may vary), add the D1 database and KV namespace, and use the binding names above. Configure the bindings for the production environment and preview environment if you use preview deployments.
 
-## Create and migrate the D1 database
+## Apply the D1 migration
 
-1. Create a D1 database named `aakash-portfolio`.
-2. Bind it to the Pages project using the variable name `PROJECTS_DB`.
-3. Apply `migrations/0001_create_projects.sql` to the database using the Cloudflare dashboard or Wrangler.
-4. Create a KV namespace and bind it as `SITE_CACHE`.
-5. Create an R2 bucket and bind it as `DOCUMENTS_BUCKET`.
+Run this from the repository root after installing Wrangler and authenticating:
+
+```bash
+npx wrangler login
+npx wrangler d1 execute aakash-portfolio --remote --file=migrations/0001_create_projects.sql
+```
+
+Alternatively, use the D1 database's SQL console in the Cloudflare dashboard and execute the contents of `migrations/0001_create_projects.sql`.
 
 ## API routes
 
-- `/api/health` reports whether the expected bindings are available.
-- `/api/projects` reads published project records from D1 and caches the result in KV.
+- `/api/health` reports whether D1 and KV bindings are connected.
+- `/api/projects` reads published project records from D1, caches them in KV, and returns a static fallback if the bindings are not configured yet.
 
-## Security and privacy
+## Verify the setup
 
-- Do not store visitor personal data or client credentials in this database.
-- Keep API tokens and integration secrets in Worker secrets, never in source control.
+After the latest deployment and binding configuration:
+
+1. Open `/api/health`. Both `d1` and `kv` should report `true`.
+2. Open `/api/projects`. The response source should be `d1` on the first uncached request and `kv-cache` on a cached request.
+3. If either binding is missing, check the binding name and ensure it is configured for the production environment.
+
+## Security and operating principles
+
+- Do not store visitor personal data or client credentials in the project database.
+- Keep API tokens and integration secrets in Cloudflare secrets, never in source control.
+- Do not expose private customer, employer or client implementation details.
+- Publicly serve only diagrams and documents explicitly cleared for publication.
 - Add rate limiting and abuse controls before enabling public enquiry submission.
-- Only publish diagrams and documents cleared for public access.
-- The R2 bucket should remain private; serve approved public assets through a controlled Worker route when that feature is implemented.
 
-## Next implementation stages
+## Later phases
 
-1. Connect D1 and KV, then verify both API routes.
-2. Build the Engineering Lab interface against `/api/projects`.
-3. Add R2-backed architecture documentation.
-4. Add a protected enquiry workflow using Queues and Workflows.
-5. Add privacy-conscious aggregate portfolio analytics.
+- R2: optional storage for approved architecture diagrams and downloadable technical documents. Not needed now.
+- Queues and Workflows: introduce when the enquiry and notification workflow is implemented.
+- Analytics Engine: consider for privacy-conscious aggregate engagement metrics.
+- Durable Objects: defer until a real-time stateful feature needs them.

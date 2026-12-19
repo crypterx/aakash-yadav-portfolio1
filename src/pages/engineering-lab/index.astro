@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { engineeringProjects } from '../../data/projects';
+---
+<BaseLayout
+  title="Engineering Lab | Aakash Yadav"
+  description="Original marketing engineering projects by Aakash Yadav: server-side GTM, Firestore, Vertex AI, Gemini, event quality and privacy-aware value bidding."
+>
+  <Header />
+  <main class="lab-page">
+    <section class="lab-hero section-shell">
+      <p class="eyebrow"><span class="status-dot"></span> PERSONAL ENGINEERING WORK / 07 BUILDS</p>
+      <p class="lab-name">Aakash Yadav<span>.</span></p>
+      <h1>Engineering <em>Lab</em></h1>
+      <p class="lab-lede">A collection of systems I have personally built to solve practical marketing technology problems. These projects explore how server-side tracking, customer data, predictive intelligence and privacy-aware activation can work together.</p>
+      <div class="lab-hero-meta"><span>SERVER-SIDE GTM</span><i></i><span>DATA INTEGRATIONS</span><i></i><span>MARKETING INTELLIGENCE</span></div>
+    </section>
+
+    <section class="lab-overview">
+      <div class="section-shell lab-overview-inner">
+        <div><span class="eyebrow">THE IDEA</span><h2>Components that solve a problem.<br /><em>Systems that work together.</em></h2></div>
+        <p>These are not seven unrelated demos. They address connected challenges across lead valuation, customer context, event quality, predictive scoring and sensitive business metrics. The detailed architecture will be expanded with implementation diagrams and technical notes as each build is documented.</p>
+      </div>
+    </section>
+
+    <section class="section-shell lab-project-section">
+      <div class="lab-section-heading"><div><p class="eyebrow">PROJECT INDEX / 001—007</p><h2>Built to solve<br /><em>specific problems.</em></h2></div><p>Explore the purpose, implementation outline and technical boundaries of each project.</p></div>
+      <div class="lab-project-grid">
+        {engineeringProjects.map((project, index) => (
+          <a class={`lab-project-card tone-${project.colour}`} href={`/engineering-lab/${project.slug}/`}>
+            <div class="lab-project-top"><span>BUILD / 0{index + 1}</span><span class="lab-card-arrow">↗</span></div>
+            <div class="lab-project-symbol">{project.name.slice(0, 1)}</div>
+            <p class="eyebrow">{project.category}</p>
+            <h3>{project.name}</h3>
+            <p>{project.short}</p>
+            <span class="lab-card-link">Explore project <b>↗</b></span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="lab-note-band">
+      <div class="section-shell"><span class="eyebrow">DOCUMENTATION STATUS</span><h2>Built first. Documented with <em>evidence.</em></h2><p>Architecture diagrams, screenshots, implementation decisions and integration contracts will be added from the original project material. No synthetic diagrams or unverified performance claims.</p></div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

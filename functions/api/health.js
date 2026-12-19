@@ -1,13 +1,13 @@
 export async function onRequestGet({ env }) {
   const services = {
     d1: Boolean(env.PROJECTS_DB),
-    kv: Boolean(env.SITE_CACHE),
-    r2: Boolean(env.DOCUMENTS_BUCKET),
-    queue: Boolean(env.EVENT_QUEUE)
+    kv: Boolean(env.SITE_CACHE)
   };
 
+  const connected = Object.values(services).filter(Boolean).length;
+
   return Response.json({
-    status: "ok",
+    status: connected === 2 ? "ready" : connected === 1 ? "partial" : "static-fallback",
     application: "aakash-yadav-portfolio",
     runtime: "cloudflare-pages-functions",
     services,

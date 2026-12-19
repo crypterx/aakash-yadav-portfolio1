@@ -1,0 +1,12 @@
+name = "aakash-yadav-portfolio"
+compatibility_date = "2026-12-19"
+pages_build_output_dir = "./dist"
+
+[[d1_databases]]
+binding = "PROJECTS_DB"
+database_name = "aakash-portfolio"
+database_id = "51a86d6b-2c71-479e-bf40-b61a39018baf"
+
+[[kv_namespaces]]
+binding = "SITE_CACHE"
+id = "09956dcd343f4be987cf35d0f82d925c"

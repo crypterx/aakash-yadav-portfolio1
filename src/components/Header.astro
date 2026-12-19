@@ -1,0 +1,29 @@
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="Aakash Yadav home">
+    <span class="brand-mark">AY</span>
+    <span>Aakash Yadav<span class="brand-sub"> / Growth systems</span></span>
+  </a>
+  <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+    <span></span><span></span>
+  </button>
+  <nav id="primary-nav" class="nav-links" aria-label="Main navigation">
+    <a href="#expertise">Expertise</a>
+    <a href="#work">Selected work</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#lab">Lab</a>
+    <a class="nav-contact" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<script>
+  const toggle = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('#primary-nav');
+  toggle?.addEventListener('click', () => {
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!expanded));
+    nav?.classList.toggle('is-open', !expanded);
+  });
+  nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+    toggle?.setAttribute('aria-expanded', 'false');
+    nav?.classList.remove('is-open');
+  }));
+</script>

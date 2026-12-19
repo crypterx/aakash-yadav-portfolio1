@@ -1,11 +1,11 @@
 export const site = {
   name: 'Aakash Yadav',
-  role: 'Marketing Analytics & MarTech Specialist | Tracking, Attribution & Growth',
+  role: 'Marketing Technology & Measurement Engineer',
   email: 'eraakash@live.com',
-  linkedin: 'https://www.linkedin.com/in/tensorflow-aakash/details/certifications/',
+  linkedin: 'https://www.linkedin.com/in/tensorflow-aakash/',
   location: 'Gurugram, India',
   intro:
-    'I bring 4.5+ years of experience across marketing analytics, tracking and attribution, helping teams improve conversion data quality and make better growth decisions. I am interested in roles where marketing, data and technology meet.',
+    'I build the systems that connect advertising investment, customer data, measurement and business outcomes. My work spans campaign economics, tracking infrastructure, attribution, CRM feedback and marketing automation.',
   capabilities: [
     {
       number: '01',
@@ -46,35 +46,24 @@ export const site = {
       title: 'Finding the gap between platform-reported and analytics revenue',
       problem: 'Paid social campaign identifiers were missing from GA4 for the majority of the reviewed traffic, making campaign-level comparison and diagnosis unreliable.',
       work: 'Reviewed the GoKwik and Stape measurement path, campaign parameter persistence and event implementation. Identified tracking coverage and revenue discrepancies that needed reconciliation.',
-      evidence: [
-        ['99.3%', 'paid social traffic missing GA4 campaign_id in the reviewed analysis'],
-        ['4 / 16', 'Meta campaigns with trackable campaign attribution'],
-        ['₹16.5K vs ₹12.46L', 'GA4 campaign revenue vs Meta-reported revenue in the reviewed period']
-      ],
-      note: 'Figures are from a historical project analysis. Platform attribution windows and reporting definitions differ; the figures should not be interpreted as a like-for-like revenue reconciliation.'
+      evidence: [],
+      note: 'Historical measurement analysis. Specific figures will be added after the reporting period, attribution definitions and disclosure permissions are confirmed.'
     },
     {
       label: 'Paid media · D2C',
       title: 'Improving acquisition efficiency with stronger campaign feedback',
       problem: 'The challenge was to move beyond surface-level campaign metrics and understand the relationship between media investment, order quality and return.',
       work: 'Worked across paid media optimisation and measurement for a D2C account, with attention to remarketing performance and the quality of conversion signals.',
-      evidence: [
-        ['~₹40L', 'monthly media investment in the cited period'],
-        ['~4x', 'reported ROAS in the cited period'],
-        ['4.3%', 'dynamic product remarketing CTR']
-      ],
-      note: 'Historical account figures. Confirm the reporting period, attribution methodology and disclosure permissions before publishing.'
+      evidence: [],
+      note: 'Historical D2C engagement. Verified investment, return and remarketing figures will be added after the reporting period and disclosure permissions are confirmed.'
     },
     {
       label: 'Real estate · Lead generation',
       title: 'Connecting search visibility with lead quality',
       problem: 'Campaign performance needed to be assessed beyond clicks and raw lead volume, with stronger attention to visibility and downstream lead quality.',
       work: 'Supported search campaign optimisation and measurement over an approximately eight-month engagement.',
-      evidence: [
-        ['~8 months', 'engagement duration'],
-        ['2x', 'increase in absolute top impression share reported during the engagement']
-      ],
-      note: 'The lead-quality improvement is described qualitatively here. Add a verified baseline and outcome metric if available.'
+      evidence: [],
+      note: 'Historical search engagement. Verified visibility and downstream lead-quality outcomes will be added once the baseline and reporting period are confirmed.'
     }
   ],
   stack: {

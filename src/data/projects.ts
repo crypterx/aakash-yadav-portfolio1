@@ -1,0 +1,86 @@
+export const engineeringProjects = [
+  {
+    slug: 'soteria',
+    name: 'Soteria',
+    category: 'Secure metric aggregation',
+    short: 'Retrieve commercially sensitive metrics for value-based bidding without exposing raw business values to the activation layer.',
+    problem: 'Advertising platforms can optimise towards conversion value, but businesses may be reluctant to expose sensitive metrics such as profit or margin directly in downstream systems.',
+    approach: 'A server-side GTM solution that retrieves and aggregates approved metric inputs from Firestore, then makes a controlled output available for bidding logic.',
+    role: 'Personally built as a reusable server-side GTM solution.',
+    capabilities: ['Firestore-backed metric retrieval', 'Controlled metric aggregation', 'Value-based bidding support'],
+    boundaries: 'The exact aggregation rules, security controls and payload contract will be documented alongside the architecture diagram.',
+    colour: 'mint'
+  },
+  {
+    slug: 'phoebe',
+    name: 'Phoebe',
+    category: 'Predictive intelligence',
+    short: 'Connect Vertex AI predictions to marketing activation for lead scoring, lifetime-value prediction and audience segmentation.',
+    problem: 'A lead or customer record has limited value when its downstream potential is invisible to campaign optimisation and audience systems.',
+    approach: 'Integrates Vertex AI outputs into the marketing measurement workflow so predictive scores can inform lead valuation, segmentation and activation.',
+    role: 'Personally built as an integration between marketing data and Vertex AI.',
+    capabilities: ['Lead scoring integration', 'Lifetime-value prediction use cases', 'Audience segmentation signals'],
+    boundaries: 'Model selection, feature engineering, training data and production deployment details will be added after the project architecture is shared.',
+    colour: 'violet'
+  },
+  {
+    slug: 'artemis',
+    name: 'Artemis',
+    category: 'Customer data retrieval',
+    short: 'Retrieve customer context from Firestore to support conditional tag firing, segmentation and real-time personalisation.',
+    problem: 'A tag or marketing action may need more context than the current page view provides. Without a reliable lookup, the implementation can make decisions using incomplete customer information.',
+    approach: 'Connects a server-side GTM workflow to customer data in Firestore and makes relevant attributes available for conditional execution and personalisation.',
+    role: 'Personally built as a reusable customer-data retrieval component.',
+    capabilities: ['Firestore customer data retrieval', 'Conditional tag firing', 'Advanced metrics and segmentation', 'Personalisation inputs'],
+    boundaries: 'The lookup contract, identity keys, caching strategy and privacy controls will be documented from the actual implementation.',
+    colour: 'blue'
+  },
+  {
+    slug: 'apollo',
+    name: 'Apollo',
+    category: 'Dynamic lead valuation',
+    short: 'Use Google Sheets as a dynamic input source for lead-value calculation and campaign feedback.',
+    problem: 'Lead values can vary by business rules, service line, geography or qualification criteria. Hard-coded values make it difficult for marketing teams to maintain those rules.',
+    approach: 'Connects a server-side GTM workflow to Google Sheets to retrieve dynamic inputs used in lead-value calculation.',
+    role: 'Personally built as a reusable Sheets-to-sGTM integration.',
+    capabilities: ['Google Sheets integration', 'Dynamic lead-value inputs', 'Reusable value calculation workflow'],
+    boundaries: 'The sheet schema, lookup keys, fallback behaviour and value formula will be added after the implementation diagram is shared.',
+    colour: 'amber'
+  },
+  {
+    slug: 'cerberus',
+    name: 'Cerberus',
+    category: 'Event quality and bot signals',
+    short: 'Bring reCAPTCHA scoring into server-side GTM to identify suspicious activity and improve the quality of conversion events.',
+    problem: 'Not every submitted form or conversion event represents genuine user intent. Low-quality and automated activity can contaminate reporting and optimisation signals.',
+    approach: 'Retrieves reCAPTCHA scoring within a server-side GTM workflow so downstream event handling can consider an additional quality signal.',
+    role: 'Personally built as an event-quality component for server-side GTM.',
+    capabilities: ['reCAPTCHA score retrieval', 'Suspicious activity signal', 'Event-quality decision input'],
+    boundaries: 'Score thresholds, action policies, error handling and the exact reCAPTCHA integration flow will be documented from the real build.',
+    colour: 'rose'
+  },
+  {
+    slug: 'dioscuri',
+    name: 'Dioscuri',
+    category: 'Context-aware AI integration',
+    short: 'Integrate the Gemini API with website, customer and business context for context-aware marketing workflows.',
+    problem: 'A generic AI request lacks the context required to produce useful business-specific output. Website, customer and operational context need to be assembled deliberately.',
+    approach: 'Connects the Gemini API with relevant website, customer and business context as part of a marketing technology workflow.',
+    role: 'Personally built as an API integration project.',
+    capabilities: ['Gemini API integration', 'Website context', 'Customer and business context'],
+    boundaries: 'Prompt structure, context retrieval, data handling and output validation will be described once the actual workflow is documented.',
+    colour: 'cyan'
+  },
+  {
+    slug: 'harpocrates',
+    name: 'Harpocrates',
+    category: 'Privacy-aware value bidding',
+    short: 'Use encrypted dynamic profit data to support bidding against commercially sensitive transaction values.',
+    problem: 'Profit-based optimisation can require commercially sensitive values that should not be exposed indiscriminately across marketing tools and event payloads.',
+    approach: 'Uses encrypted dynamic profit data within a controlled workflow to support value-based bidding while limiting exposure of sensitive transaction information.',
+    role: 'Personally built as a privacy-aware value-bidding component.',
+    capabilities: ['Encrypted dynamic profit data', 'Sensitive-value handling', 'Profit-oriented bidding use case'],
+    boundaries: 'Encryption method, key management, decryption boundary and payload design will be documented from the implementation rather than assumed.',
+    colour: 'indigo'
+  }
+] as const;

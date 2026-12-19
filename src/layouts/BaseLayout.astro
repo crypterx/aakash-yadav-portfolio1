@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
-const { title = 'Aakash Yadav | Marketing Analytics, MarTech & Tracking', description = 'Marketing analytics, tracking and attribution, MarTech and growth engineering.' } = Astro.props;
+const { title = 'Aakash Yadav | Marketing Technology & Measurement Engineer', description = 'Aakash Yadav builds marketing measurement, tracking, attribution and customer data systems that connect advertising investment to business outcomes.' } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
 ---
 <!doctype html>
 <html lang="en">
@@ -8,10 +9,13 @@ const { title = 'Aakash Yadav | Marketing Analytics, MarTech & Tracking', descri
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#101a19" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

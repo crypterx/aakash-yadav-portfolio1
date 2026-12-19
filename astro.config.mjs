@@ -3,5 +3,5 @@ import tailwind from '@astrojs/tailwind';
 
 export default defineConfig({
   integrations: [tailwind()],
-  site: 'https://YOUR-DOMAIN.com'
+  site: 'https://aakash-yadav-portfolio1.verywellpeoplexyz.workers.dev'
 });

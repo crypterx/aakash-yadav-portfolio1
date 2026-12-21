@@ -223,8 +223,7 @@ const isLeadSignal = project.slug === 'lead-signal-engine';
           <div><p class="eyebrow">04 / SECURITY BOUNDARIES</p><h2>Clear about what is protected.</h2></div>
           <div>
             <p>Harpocrates protects the incoming tracking path by carrying the value encrypted and restricting access to the decryption service. The plaintext value is returned to sGTM and can then be sent to Google Ads as a conversion value. It is therefore not accurate to describe the value as hidden from the destination advertising platform.</p>
-            <p>The final technical documentation should specify where encryption occurs, how the secret key is stored and rotated, the Cloud Functions generation and its exact invoker role, plus timeout and failure behaviour. These details are deliberately not guessed here.</p>
-          </div>
+                      </div>
         </section>
       </>
     ) : (
@@ -235,13 +234,12 @@ const isLeadSignal = project.slug === 'lead-signal-engine';
           <p class="lab-detail-category">{project.category}</p>
           <h1>{project.name}<span>.</span></h1>
           <p class="lab-detail-lede">{project.short}</p>
-          <div class="lab-detail-badges"><span>PERSONAL BUILD</span><span>MARKETING ENGINEERING</span><span>IMPLEMENTATION NOTES IN PROGRESS</span></div>
+          <div class="lab-detail-badges"><span>PERSONAL BUILD</span><span>MARKETING ENGINEERING</span></div>
         </section>
         <section class="section-shell lab-detail-content">
           <article class="lab-detail-block"><span class="eyebrow">01 / THE PROBLEM</span><h2>What this build addresses</h2><p>{project.problem}</p></article>
           <article class="lab-detail-block"><span class="eyebrow">02 / THE APPROACH</span><h2>How the solution fits</h2><p>{project.approach}</p></article>
           <article class="lab-detail-block"><span class="eyebrow">03 / CAPABILITIES</span><h2>What it enables</h2><ul>{project.capabilities.map((item) => <li>{item}</li>)}</ul></article>
-          <article class="lab-detail-block lab-detail-status"><span class="eyebrow">04 / IMPLEMENTATION NOTES</span><h2>Technical documentation</h2><p>{project.boundaries}</p><p class="lab-role-note">{project.role}</p></article>
         </section>
       </>
     )}

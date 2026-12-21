@@ -117,7 +117,7 @@ import { site } from '../data/site';
                 <div><span>THE WORK</span><p>{study.work}</p></div>
               </div>
               {study.evidence.length > 0 ? <div class="metric-row">{study.evidence.map(([value, label]) => <div class="metric"><strong>{value}</strong><span>{label}</span></div>)}</div> : null}
-              <p class="case-note">{study.note}</p>
+              {study.note ? <p class="case-note">{study.note}</p> : null}
             </div>
           </article>
         ))}
@@ -181,7 +181,6 @@ import { site } from '../data/site';
           <p>My work sits between marketing teams and technical implementation. I enjoy diagnosing why numbers disagree, tracing the event path, and turning that diagnosis into a fix that improves decision quality.</p>
           <p>My background spans performance marketing, analytics implementation, tracking and attribution across agency and B2B software environments. I bring a problem-solving mindset to work that needs both business context and technical execution.</p>
           <div class="profile-facts"><div><span>CORE LENS</span><strong>Measurement as infrastructure</strong></div><div><span>WORKING STYLE</span><strong>Diagnose · Engineer · Validate</strong></div><div><span>LOCATION</span><strong>{site.location}</strong></div></div>
-          <p class="small-disclaimer">A detailed employment timeline and résumé can be added once the final public CV chronology and document are confirmed.</p>
         </div>
       </div>
     </section>

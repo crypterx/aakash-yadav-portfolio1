@@ -15,7 +15,7 @@ import { site } from '../data/site';
         <p class="eyebrow hero-kicker"><span class="status-dot"></span> GURUGRAM, INDIA <span class="eyebrow-divider">/</span> OPEN TO THE RIGHT OPPORTUNITY</p>
         <p class="hero-name">Aakash Yadav<span class="hero-name-period">.</span></p>
         <h1 class="hero-role"><span class="role-static">Marketing</span><span class="role-dynamic" data-role-rotator aria-live="polite">Technologist</span></h1>
-        <p class="hero-intro hero-intro-featured"><span class="intro-accent">I connect marketing, data and technology</span> to make every advertising rupee work harder.</p>
+        <p class="hero-intro hero-intro-featured"><span class="intro-accent" data-typewriter="I connect marketing, data and technology">I connect marketing, data and technology</span> to make every advertising rupee work harder.</p>
         <p class="hero-intro hero-intro-support">I work across performance marketing, measurement engineering and marketing analytics, connecting ad platforms, customer journeys and CRM outcomes. My focus is qualified leads, reliable attribution, conversion value and profitable growth, not just cheaper clicks or inflated platform-reported revenue.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#work">Explore my work <span>↘</span></a>
@@ -201,6 +201,21 @@ import { site } from '../data/site';
   </main>
   <Footer />
   <script>
+    const typewriterNode = document.querySelector('[data-typewriter]');
+    const typewriterText = typewriterNode?.getAttribute('data-typewriter') || '';
+    if (typewriterNode && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      typewriterNode.textContent = '';
+      typewriterNode.classList.add('is-typing');
+      let typed = 0;
+      const typeNext = () => {
+        typed += 1;
+        typewriterNode.textContent = typewriterText.slice(0, typed);
+        if (typed < typewriterText.length) window.setTimeout(typeNext, 34);
+        else typewriterNode.classList.remove('is-typing');
+      };
+      window.setTimeout(typeNext, 450);
+    }
+
     const roleWords = ['Technologist', 'Data Engineer', 'Analytics Specialist', 'Measurement Engineer'];
     const roleNode = document.querySelector('[data-role-rotator]');
     let roleIndex = 0;

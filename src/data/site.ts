@@ -47,7 +47,7 @@ export const site = {
       problem: 'Paid social campaign identifiers were missing from GA4 for the majority of the reviewed traffic, making campaign-level comparison and diagnosis unreliable.',
       work: 'Reviewed the GoKwik and Stape measurement path, campaign parameter persistence and event implementation. Identified tracking coverage and revenue discrepancies that needed reconciliation.',
       evidence: [],
-      note: 'Historical measurement analysis. Specific figures will be added after the reporting period, attribution definitions and disclosure permissions are confirmed.'
+      note: ''
     },
     {
       label: 'Paid media · D2C',
@@ -55,7 +55,7 @@ export const site = {
       problem: 'The challenge was to move beyond surface-level campaign metrics and understand the relationship between media investment, order quality and return.',
       work: 'Worked across paid media optimisation and measurement for a D2C account, with attention to remarketing performance and the quality of conversion signals.',
       evidence: [],
-      note: 'Historical D2C engagement. Verified investment, return and remarketing figures will be added after the reporting period and disclosure permissions are confirmed.'
+      note: ''
     },
     {
       label: 'Real estate · Lead generation',
@@ -63,7 +63,7 @@ export const site = {
       problem: 'Campaign performance needed to be assessed beyond clicks and raw lead volume, with stronger attention to visibility and downstream lead quality.',
       work: 'Supported search campaign optimisation and measurement over an approximately eight-month engagement.',
       evidence: [],
-      note: 'Historical search engagement. Verified visibility and downstream lead-quality outcomes will be added once the baseline and reporting period are confirmed.'
+      note: ''
     }
   ],
   stack: {

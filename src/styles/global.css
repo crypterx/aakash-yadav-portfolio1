@@ -685,3 +685,7 @@ body { background: var(--paper); color: var(--ink); }
  .role-dynamic,.nav-contact-cta,.proof-tab,.expertise-card,.expertise-card::before,.expertise-spark { transition:none!important; animation:none!important; }
  html { scroll-behavior:auto; }
 }
+
+.intro-accent.is-typing::after { display:inline-block; width:2px; height:.9em; margin-left:4px; background:#647cf0; content:''; vertical-align:-.04em; animation:type-caret .75s steps(1) infinite; }
+@keyframes type-caret { 50% { opacity:0; } }
+@media(prefers-reduced-motion:reduce) { .intro-accent.is-typing::after { animation:none; } }

@@ -14,13 +14,14 @@ import { site } from '../data/site';
       <div class="hero-copy">
         <p class="eyebrow hero-kicker"><span class="status-dot"></span> GURUGRAM, INDIA <span class="eyebrow-divider">/</span> OPEN TO THE RIGHT OPPORTUNITY</p>
         <p class="hero-name">Aakash Yadav<span class="hero-name-period">.</span></p>
-        <p class="hero-role">Marketing Technology<br /><em>& Measurement Engineer</em></p>
-        <p class="hero-intro">I build the systems that connect advertising investment, customer data, measurement and business outcomes. From campaign economics to server-side tracking, CRM feedback and automation, I work across the full measurement stack.</p>
+        <h1 class="hero-role"><span class="role-static">Marketing</span><span class="role-dynamic" data-role-rotator aria-live="polite">Technologist</span></h1>
+        <p class="hero-intro hero-intro-featured"><span class="intro-accent" data-typewriter="I connect marketing, data and technology">I connect marketing, data and technology</span> to make every advertising rupee work harder.</p>
+        <p class="hero-intro hero-intro-support">I work across performance marketing, measurement engineering and marketing analytics, connecting ad platforms, customer journeys and CRM outcomes. My focus is qualified leads, reliable attribution, conversion value and profitable growth, not just cheaper clicks or inflated platform-reported revenue.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#work">Explore my work <span>↘</span></a>
-          <a class="text-link" href="#contact">Discuss a role <span>↗</span></a>
+          <a class="text-link" href="https://wa.me/919958420961?text=Hello%20Aakash%2C%20I%27d%20like%20to%20connect%20with%20you%20about%20an%20opportunity." target="_blank" rel="noopener noreferrer">Let's talk <span>↗</span></a>
         </div>
-        <div class="hero-proofline"><span>4.5+ YEARS HANDS-ON</span><i></i><span>AGENCY + B2B SOFTWARE</span><i></i><span>STRATEGY THROUGH IMPLEMENTATION</span></div>
+        <div class="hero-proofline"><span>4+ YEARS OF HANDS-ON DELIVERY</span><i></i><span>B2B · B2C · D2C</span><i></i><span>STRATEGY THROUGH IMPLEMENTATION</span></div>
       </div>
       <div class="hero-visual hero-visual-flow" aria-label="Illustration of marketing data flowing from media through measurement to business decisions">
         <div class="visual-topline"><span>MEASUREMENT SYSTEM / 001</span><span>LIVE SIGNAL PATH</span></div>
@@ -42,10 +43,17 @@ import { site } from '../data/site';
       </div>
     </section>
 
-    <section class="proof-strip proof-strip-new">
-      <div><strong>4.5+ years</strong><span>Hands-on marketing tracking, analytics and attribution</span></div>
-      <div><strong>Web + server</strong><span>End-to-end measurement implementation and QA</span></div>
-      <div><strong>Business-first</strong><span>Optimisation for qualified outcomes, not just form fills</span></div>
+    <section class="proof-strip proof-strip-new proof-tabs" aria-label="How I work">
+      <div class="proof-tab-list" role="tablist" aria-label="Professional strengths">
+        <button class="proof-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="proof-panel" data-proof-tab="depth">4+ years <span>Depth, not just tenure</span></button>
+        <button class="proof-tab" type="button" role="tab" aria-selected="false" aria-controls="proof-panel" data-proof-tab="engineering">End-to-end <span>Marketing engineering</span></button>
+        <button class="proof-tab" type="button" role="tab" aria-selected="false" aria-controls="proof-panel" data-proof-tab="outcomes">Profit-aware <span>Business outcomes</span></button>
+      </div>
+      <div class="proof-panel" id="proof-panel" role="tabpanel" tabindex="0">
+        <span class="proof-panel-index">01 / PRACTICAL DEPTH</span>
+        <strong data-proof-title>Hands-on across B2B, B2C and D2C</strong>
+        <p data-proof-copy>Campaign strategy, tracking implementation, data pipelines and conversion feedback. Comfortable moving from the commercial question to the underlying event and data flow.</p>
+      </div>
     </section>
 
     <section id="expertise" class="section-shell section-pad">
@@ -53,12 +61,24 @@ import { site } from '../data/site';
         <div><p class="eyebrow">01 / AREAS OF EXPERTISE</p><h2>One connected discipline.<br /><em>Four complementary strengths.</em></h2></div>
         <p class="section-lede">My edge is working across the boundaries between media, marketing operations and engineering. I can understand the commercial question and trace it down to the underlying data flow.</p>
       </div>
-      <div class="capability-grid">
-        {site.capabilities.map((cap) => (
-          <article class="capability-card">
-            <div class="card-top"><span>{cap.number}</span><span class="card-arrow">↗</span></div>
-            <h3>{cap.title}</h3><p>{cap.description}</p>
-            <ul>{cap.items.map((item) => <li>{item}</li>)}</ul>
+      <div class="expertise-grid">
+        {[
+          { number: '01', title: 'Performance & media strategy', colour: 'blue', intro: 'Plan and optimise investment around commercial returns, not vanity metrics.', items: [['Paid media strategy','Channel, audience and funnel planning aligned to business economics.'],['Programmatic & ad placements','Audience, inventory and placement decisions across automated media buying.'],['Bidding & budget economics','Budget allocation, bid strategy and marginal return analysis.'],['Marginal ROAS & profit','Evaluate the next rupee spent against incremental value and contribution.']] },
+          { number: '02', title: 'Lead quality & journey intelligence', colour: 'violet', intro: 'Connect the customer journey to the outcomes sales and finance care about.', items: [['Lead qualification & scoring','Use CRM outcomes and customer signals to distinguish fit from form volume.'],['Session & journey mapping','Preserve touchpoints and session context from acquisition to conversion.'],['CRM lifecycle feedback','Return qualified, booked and won milestones to marketing platforms.'],['Conversion value strategy','Assign meaningful values to lead stages and downstream outcomes.']] },
+          { number: '03', title: 'Measurement & attribution', colour: 'cyan', intro: 'Build dependable conversion signals across browsers, servers and platforms.', items: [['Multi-source conversions','Combine website, ad-platform and CRM signals with clear event rules.'],['Web & server-side tracking','Engineer browser and server event collection, routing and activation.'],['Identity resolution & deduplication','Join records with deterministic keys and prevent duplicate event counting.'],['Data quality & attribution QA','Trace discrepancies, validate payloads and improve signal reliability.']] },
+          { number: '04', title: 'Marketing data & automation', colour: 'amber', intro: 'Turn disconnected systems into usable data and repeatable workflows.', items: [['Data layer & event architecture','Define consistent event names, parameters and data contracts.'],['CRM, CDP & platform integrations','Connect customer records and marketing destinations through governed flows.'],['BigQuery & marketing analytics','Query, model and analyse marketing and conversion datasets.'],['APIs & workflow automation','Use APIs, webhooks and automation to reduce manual operational work.']] }
+        ].map((group) => (
+          <article class:list={['expertise-card', `expertise-${group.colour}`]}>
+            <div class="expertise-card-head"><span>{group.number} / EXPERTISE PILLAR</span><span class="expertise-spark">✳</span></div>
+            <h3>{group.title}</h3><p class="expertise-intro">{group.intro}</p>
+            <div class="expertise-topics">
+              {group.items.map(([topic, detail], index) => (
+                <details class="expertise-topic">
+                  <summary><span>{String(index + 1).padStart(2, '0')}</span><b>{topic}</b><i aria-hidden="true">+</i></summary>
+                  <p>{detail}</p>
+                </details>
+              ))}
+            </div>
           </article>
         ))}
       </div>
@@ -137,10 +157,10 @@ import { site } from '../data/site';
     <section class="lab-teaser-section">
       <div class="section-shell lab-teaser">
         <div class="lab-teaser-copy">
-          <p class="eyebrow">05 / ORIGINAL ENGINEERING BUILDS</p>
+          <p class="eyebrow">05 / ORIGINAL ENGINEERING SOLUTIONS</p>
           <h2>Seven systems.<br /><em>Real implementation work.</em></h2>
           <p>Beyond client delivery, I have built reusable server-side GTM solutions connecting Firestore, Google Sheets, Vertex AI, Gemini and reCAPTCHA to practical marketing problems.</p>
-          <a class="button button-primary" href="/engineering-lab/" target="_blank" rel="noopener noreferrer">Explore the Engineering Lab <span>↗</span></a>
+          <a class="button button-primary" href="/engineering-lab/" target="_blank" rel="noopener noreferrer">Explore Engg Solutions <span>↗</span></a>
         </div>
         <div class="lab-teaser-index" aria-label="Seven original engineering projects">
           <span>01 <b>Soteria</b><small>Secure metric aggregation</small></span>
@@ -180,4 +200,82 @@ import { site } from '../data/site';
     </section>
   </main>
   <Footer />
+  <script>
+    const typewriterNode = document.querySelector('[data-typewriter]');
+    const typewriterText = typewriterNode?.getAttribute('data-typewriter') || '';
+    if (typewriterNode && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      typewriterNode.textContent = '';
+      typewriterNode.classList.add('is-typing');
+      let typed = 0;
+      const typeNext = () => {
+        typed += 1;
+        typewriterNode.textContent = typewriterText.slice(0, typed);
+        if (typed < typewriterText.length) window.setTimeout(typeNext, 34);
+        else typewriterNode.classList.remove('is-typing');
+      };
+      window.setTimeout(typeNext, 450);
+    }
+
+    const roleWords = ['Technologist', 'Data Engineer', 'Analytics Specialist', 'Measurement Engineer'];
+    const roleNode = document.querySelector('[data-role-rotator]');
+    let roleIndex = 0;
+    let roleTimer;
+    const rotateRole = () => {
+      if (!roleNode || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      roleNode.classList.add('is-changing');
+      window.setTimeout(() => {
+        roleIndex = (roleIndex + 1) % roleWords.length;
+        roleNode.textContent = roleWords[roleIndex];
+        roleNode.classList.remove('is-changing');
+      }, 220);
+    };
+    const startRoleRotation = () => { if (!roleTimer) roleTimer = window.setInterval(rotateRole, 2800); };
+    const stopRoleRotation = () => { window.clearInterval(roleTimer); roleTimer = undefined; };
+    roleNode?.addEventListener('mouseenter', stopRoleRotation);
+    roleNode?.addEventListener('mouseleave', startRoleRotation);
+    roleNode?.addEventListener('focus', stopRoleRotation);
+    roleNode?.addEventListener('blur', startRoleRotation);
+    startRoleRotation();
+
+    const proofCopy = {
+      depth: ['Hands-on across B2B, B2C and D2C', 'Campaign strategy, tracking implementation, data pipelines and conversion feedback. Comfortable moving from the commercial question to the underlying event and data flow.'],
+      engineering: ['From campaign setup to server-side signal delivery', 'Web and server-side instrumentation, data-layer design, CRM integrations, consent-aware routing, QA and conversion feedback loops.'],
+      outcomes: ['Qualified leads, conversion value and profitable growth', 'Connect media investment to lead quality and downstream value. Evaluate marginal returns and profit signals rather than relying on revenue or platform ROAS alone.']
+    };
+    const proofTabs = [...document.querySelectorAll('[data-proof-tab]')];
+    const proofTitle = document.querySelector('[data-proof-title]');
+    const proofText = document.querySelector('[data-proof-copy]');
+    const proofIndex = document.querySelector('.proof-panel-index');
+    const activateProof = (tab) => {
+      const key = tab.dataset.proofTab;
+      const copy = proofCopy[key];
+      if (!copy) return;
+      proofTabs.forEach((item) => {
+        const active = item === tab;
+        item.classList.toggle('is-active', active);
+        item.setAttribute('aria-selected', String(active));
+        item.tabIndex = active ? 0 : -1;
+      });
+      proofTitle.textContent = copy[0];
+      proofText.textContent = copy[1];
+      proofIndex.textContent = `${String(proofTabs.indexOf(tab) + 1).padStart(2, '0')} / ${key.toUpperCase()}`;
+    };
+    proofTabs.forEach((tab) => {
+      tab.addEventListener('mouseenter', () => activateProof(tab));
+      tab.addEventListener('focus', () => activateProof(tab));
+      tab.addEventListener('click', () => activateProof(tab));
+      tab.addEventListener('keydown', (event) => {
+        if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+        event.preventDefault();
+        const direction = event.key === 'ArrowRight' ? 1 : -1;
+        const next = proofTabs[(proofTabs.indexOf(tab) + direction + proofTabs.length) % proofTabs.length];
+        next.focus();
+      });
+    });
+    document.querySelectorAll('.expertise-topic').forEach((topic) => {
+      topic.addEventListener('toggle', () => {
+        if (topic.open) topic.closest('.expertise-card')?.querySelectorAll('.expertise-topic[open]').forEach((other) => { if (other !== topic) other.open = false; });
+      });
+    });
+  </script>
 </BaseLayout>

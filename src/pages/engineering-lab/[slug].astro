@@ -15,48 +15,273 @@ const { project } = Astro.props;
 const projectIndex = engineeringProjects.findIndex((item) => item.slug === project.slug);
 const previous = engineeringProjects[(projectIndex - 1 + engineeringProjects.length) % engineeringProjects.length];
 const next = engineeringProjects[(projectIndex + 1) % engineeringProjects.length];
+const isHarpocrates = project.slug === 'harpocrates';
+const isLeadSignal = project.slug === 'lead-signal-engine';
 ---
 <BaseLayout
-  title={`${project.name} | Engineering Lab | Aakash Yadav`}
+  title={`${project.name} | Engg Solutions | Aakash Yadav`}
   description={project.short}
 >
   <Header />
   <main class="lab-detail-page">
-    <section class="lab-detail-hero section-shell">
-      <a class="back-link" href="/engineering-lab/">← Back to Engineering Lab</a>
-      <p class="eyebrow">ENGINEERING LAB / BUILD 0{projectIndex + 1}</p>
-      <p class="lab-detail-category">{project.category}</p>
-      <h1>{project.name}<span>.</span></h1>
-      <p class="lab-detail-lede">{project.short}</p>
-      <div class="lab-detail-badges"><span>PERSONAL BUILD</span><span>MARKETING ENGINEERING</span><span>IMPLEMENTATION NOTES IN PROGRESS</span></div>
-    </section>
-    <section class="section-shell lab-detail-content">
-      <article class="lab-detail-block">
-        <span class="eyebrow">01 / THE PROBLEM</span>
-        <h2>What this build addresses</h2>
-        <p>{project.problem}</p>
-      </article>
-      <article class="lab-detail-block">
-        <span class="eyebrow">02 / THE APPROACH</span>
-        <h2>How the solution fits</h2>
-        <p>{project.approach}</p>
-      </article>
-      <article class="lab-detail-block">
-        <span class="eyebrow">03 / CAPABILITIES</span>
-        <h2>What it enables</h2>
-        <ul>{project.capabilities.map((item) => <li>{item}</li>)}</ul>
-      </article>
-      <article class="lab-detail-block lab-detail-status">
-        <span class="eyebrow">04 / IMPLEMENTATION NOTES</span>
-        <h2>Technical documentation</h2>
-        <p>{project.boundaries}</p>
-        <p class="lab-role-note">{project.role}</p>
-      </article>
-    </section>
-    <nav class="lab-project-pagination section-shell" aria-label="Project navigation">
-      <a href={`/engineering-lab/${previous.slug}/`}><span>PREVIOUS BUILD</span><strong>← {previous.name}</strong></a>
-      <a href={`/engineering-lab/${next.slug}/`}><span>NEXT BUILD</span><strong>{next.name} →</strong></a>
+    {isLeadSignal ? (
+      <>
+        <section class="lead-hero section-shell">
+          <a class="back-link" href="/engineering-lab/">← Back to Engg Solutions</a>
+          <div class="lead-hero-grid">
+            <div>
+              <p class="eyebrow"><span class="status-dot"></span> LEAD GENERATION / MEASUREMENT SYSTEM</p>
+              <p class="lead-kicker">FROM FIRST CLICK TO QUALIFIED REVENUE</p>
+              <h1>Lead signals<span>.</span></h1>
+              <p class="lead-hero-lede">A form submission is not the finish line. Connect the ad click, the browsing session, the person and the eventual CRM outcome, then return the right conversion signal to the platforms that funded the lead.</p>
+              <div class="lead-tags"><span>GCLID / GBRAID / WBRAID</span><span>SESSION ATTRIBUTION</span><span>CRM FEEDBACK</span><span>GOOGLE ADS DATA MANAGER</span></div>
+            </div>
+            <aside class="lead-value-card">
+              <span class="eyebrow">THE BUSINESS PROBLEM</span>
+              <strong>Marketing generates leads. Sales qualifies people. The measurement system must connect both.</strong>
+              <p>Without a shared lead key and reliable recovery process, optimisation can reward cheap form fills instead of leads that become customers.</p>
+              <span class="lead-card-foot"><i></i> CAPTURE → RESOLVE → QUALIFY → RETURN</span>
+            </aside>
+          </div>
+        </section>
+
+        <section class="lead-flow-section">
+          <div class="section-shell">
+            <div class="harp-section-head">
+              <div><p class="eyebrow">01 / THE FULL JOURNEY</p><h2>Keep the thread<br /><em>from click to CRM.</em></h2></div>
+              <p>Persist the context when the lead is created. Enrich it when sales works the record. Return meaningful milestones without treating every system event as a new person.</p>
+            </div>
+            <div class="lead-flow">
+              <article><span>01 / ACQUISITION</span><b>Ad click</b><small>GCLID · GBRAID · WBRAID<br/>UTMs · landing page</small></article>
+              <i>→</i>
+              <article><span>02 / EXPERIENCE</span><b>Website session</b><small>session_id · source/medium<br/>campaign · content · referrer</small></article>
+              <i>→</i>
+              <article class="lead-flow-highlight"><span>03 / CAPTURE</span><b>Lead record</b><small>lead_id · user_id<br/>email/phone where permitted</small></article>
+              <i>→</i>
+              <article><span>04 / QUALIFICATION</span><b>CRM lifecycle</b><small>Contacted · qualified<br/>booked · won / revenue</small></article>
+              <i>→</i>
+              <article class="lead-flow-output"><span>05 / FEEDBACK</span><b>Ad platform</b><small>Data Manager<br/>offline / enhanced conversions</small></article>
+            </div>
+            <div class="lead-principle"><b>Core principle</b><p>Do not rely on a future CRM export to reconstruct the original click. Capture the attribution and identity context at the moment the lead is created, then carry it forward with the lead record.</p></div>
+          </div>
+        </section>
+
+        <section class="section-shell lead-identity-section">
+          <div class="harp-section-head">
+            <div><p class="eyebrow">02 / IDENTITY AND ATTRIBUTION</p><h2>Different identifiers.<br /><em>Different jobs.</em></h2></div>
+            <p>These fields are complementary, not interchangeable. Store them with clear scope, timestamps, consent state and source provenance.</p>
+          </div>
+          <div class="lead-identity-grid">
+            <article><span>BUSINESS KEY</span><h3>lead_id</h3><p>A first-party unique ID created when the lead is accepted. Persist it in the form payload, backend and CRM. Use it to join later lifecycle events to the original lead.</p><small>STABLE LEAD RECORD KEY</small></article>
+            <article><span>PERSON KEY</span><h3>user_id</h3><p>An internal customer or account identifier when the person is known and the use is permitted. It can connect repeat sessions and CRM records, but should not be invented for anonymous visitors.</p><small>FIRST-PARTY IDENTITY</small></article>
+            <article><span>AD CLICK KEYS</span><h3>GCLID / GBRAID / WBRAID</h3><p>Capture available Google click identifiers at landing and preserve them with the lead. They support click-based conversion matching and should not be overwritten by later sessions.</p><small>PLATFORM MATCHING SIGNALS</small></article>
+            <article><span>SESSION CONTEXT</span><h3>session_id + attribution</h3><p>Store session and campaign context at conversion time: source, medium, campaign, ad content, landing page and timestamp. Keep first-touch and lead-creation touch distinct.</p><small>JOURNEY CONTEXT</small></article>
+            <article><span>FIRST-PARTY MATCH KEYS</span><h3>Email + phone</h3><p>Normalize values before hashing: trim and lowercase email; normalize phone to E.164. Hash only as required by the destination specification and send only where consent and policy allow.</p><small>CONSENT-AWARE MATCHING</small></article>
+            <article><span>NETWORK CONTEXT</span><h3>IP address</h3><p>Useful for security, fraud review and coarse diagnostics where lawful. It is shared, dynamic and can be affected by VPNs or proxies. Do not use IP alone to identify or merge people.</p><small>CONTEXT, NOT A PERSON KEY</small></article>
+          </div>
+        </section>
+
+        <section class="lead-crm-section">
+          <div class="section-shell lead-crm-grid">
+            <div><p class="eyebrow">03 / THE CRM RETURN LOOP</p><h2>Recover the outcome,<br/><em>not just the form fill.</em></h2><p>When sales updates a lead, the CRM becomes the source for downstream business milestones. The original lead_id ties those updates back to the acquisition record; retained click IDs and eligible first-party identifiers help the ad platform match the conversion.</p></div>
+            <div class="lead-lifecycle">
+              <div><span>01</span><b>New lead</b><small>Lead created, lead_id assigned, click and session context persisted.</small></div>
+              <div><span>02</span><b>Qualified lead</b><small>CRM confirms fit or intent. Send as a distinct conversion action if it is a meaningful optimisation milestone.</small></div>
+              <div><span>03</span><b>Booked / opportunity</b><small>Track a later stage only when it represents a distinct business outcome.</small></div>
+              <div><span>04</span><b>Closed won / value</b><small>Return final status and value when available, with currency and event time.</small></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-shell lead-dedupe-section">
+          <div class="harp-section-head">
+            <div><p class="eyebrow">04 / DATA MANAGER + DEDUPLICATION</p><h2>One business event.<br/><em>One controlled record.</em></h2></div>
+            <p>Data Manager is the transport and activation layer, not a substitute for clean CRM keys, event governance or consent controls.</p>
+          </div>
+          <div class="lead-dedupe-grid">
+            <article><span>01 / PREPARE</span><h3>Build a conversion record</h3><p>Map lead_id, conversion action, event timestamp, value and currency, available click identifiers, eligible hashed user-provided data and consent signals to the chosen Google Ads Data Manager destination schema.</p></article>
+            <article><span>02 / MATCH</span><h3>Use the best available signals</h3><p>Prefer the original click identifier when present. Use eligible enhanced-conversion-for-leads user-provided data as specified by Google. Preserve the provenance and capture time of every identifier.</p></article>
+            <article><span>03 / DEDUPE</span><h3>Define a canonical event key</h3><p>Maintain an internal unique key such as lead_id + conversion_action + lifecycle_event_id. Prevent repeated exports of the same CRM update and configure the destination's supported transaction or event deduplication fields.</p></article>
+            <article><span>04 / RECONCILE</span><h3>Close the feedback loop</h3><p>Log sent, accepted, rejected and unmatched records. Reconcile CRM stage counts against uploaded and platform-reported conversions. Retry transient failures without creating new conversion identities.</p></article>
+          </div>
+          <div class="lead-dedupe-note"><strong>Deduplication rule:</strong> a new CRM status is not automatically a duplicate of the original lead. A qualified-lead event and a closed-won event may both be valid if they are configured as distinct conversion actions. Duplicate prevention should stop the same milestone being uploaded twice, not erase legitimate progression through the funnel.</div>
+        </section>
+
+        <section class="lead-guardrails">
+          <div class="section-shell">
+            <p class="eyebrow">05 / IMPLEMENTATION GUARDRAILS</p>
+            <div class="lead-guardrail-grid">
+              <div><b>Capture once, persist properly</b><p>Write click IDs, session attribution and lead_id to the backend/CRM at lead creation. Browser storage alone is not a durable CRM data strategy.</p></div>
+              <div><b>Respect consent and purpose</b><p>Apply consent, regional privacy requirements, retention limits and platform policies before collecting or transmitting identifiers.</p></div>
+              <div><b>Keep identity deterministic</b><p>Use explicit first-party IDs and validated matching rules. Do not merge records solely because IP, device or approximate attributes happen to match.</p></div>
+              <div><b>Measure business outcomes</b><p>Optimise toward qualified and downstream outcomes when volume and latency support it. Keep raw leads available for operational reporting, not necessarily as the primary bidding signal.</p></div>
+            </div>
+          </div>
+        </section>
+      </>
+    ) : isHarpocrates ? (
+      <>
+        <section class="harp-hero section-shell">
+          <a class="back-link" href="/engineering-lab/">← Back to Engg Solutions</a>
+          <div class="harp-hero-grid">
+            <div>
+              <p class="eyebrow"><span class="status-dot"></span> ENG SOLUTION / BUILD 07</p>
+              <p class="harp-kicker">PRIVACY-AWARE CONVERSION ENGINEERING</p>
+              <h1>Harpocrates<span>.</span></h1>
+              <p class="harp-hero-lede">Turn sensitive profit data into a useful advertising signal, without sending plaintext values through the incoming tracking request.</p>
+              <div class="harp-tags"><span>SERVER-SIDE GTM</span><span>AES-256</span><span>GOOGLE CLOUD IAM</span><span>OIDC</span></div>
+            </div>
+            <aside class="harp-value-card">
+              <span class="eyebrow">THE BUSINESS QUESTION</span>
+              <strong>Can campaigns optimise towards profit, without exposing the numbers behind it?</strong>
+              <p>Revenue is visible. Margin is sensitive. Harpocrates builds a protected route between the two.</p>
+              <span class="harp-card-foot"><i></i> ENCRYPTED IN / VALUE OUT</span>
+            </aside>
+          </div>
+        </section>
+
+        <section class="harp-explainer">
+          <div class="section-shell">
+            <div class="harp-section-head">
+              <div><p class="eyebrow">01 / FOLLOW THE VALUE</p><h2>One value.<br /><em>Two separate journeys.</em></h2></div>
+              <p>The encrypted business value travels through the data path. A separate identity flow establishes permission to call the decryption service.</p>
+            </div>
+
+            <div class="harp-flow-shell">
+              <div class="harp-flow-legend"><span><i class="legend-data"></i> DATA PATH</span><span><i class="legend-auth"></i> AUTHENTICATION PATH</span></div>
+              <div class="harp-flow">
+                <div class="harp-flow-node node-source"><span>01 / INPUT</span><b>Encrypted value</b><small>encryptedValueEventData</small><em>AES-256 payload</em></div>
+                <div class="harp-flow-link"><i></i><span>Encrypted payload</span></div>
+                <div class="harp-flow-node node-sgtm"><span>02 / PROCESS</span><b>Server-side GTM</b><small>Custom variable template</small><em>Reads event data</em></div>
+                <div class="harp-flow-link"><i></i><span>Authenticated request</span></div>
+                <div class="harp-flow-node node-cloud"><span>03 / DECRYPT</span><b>Cloud Function</b><small>IAM-protected endpoint</small><em>Verifies + decrypts</em></div>
+                <div class="harp-flow-link"><i></i><span>Numeric value</span></div>
+                <div class="harp-flow-node node-output"><span>04 / ACTIVATE</span><b>Google Ads</b><small>Conversion tag</small><em>Conversion value</em></div>
+              </div>
+
+              <div class="harp-auth-lane">
+                <div class="harp-auth-label"><span>IDENTITY / PERMISSION FLOW</span><small>Separate from the encrypted business value</small></div>
+                <div class="harp-auth-flow">
+                  <div class="harp-auth-node"><b>sGTM template</b><small>getGoogleAuth</small></div>
+                  <span class="harp-auth-arrow">→</span>
+                  <div class="harp-auth-node"><b>Google IAM</b><small>Service Account Credentials API</small></div>
+                  <span class="harp-auth-arrow">→</span>
+                  <div class="harp-auth-node"><b>OIDC ID token</b><small>Audience: Cloud Function URL</small></div>
+                  <span class="harp-auth-arrow">→</span>
+                  <div class="harp-auth-node"><b>Cloud Function</b><small>Bearer token verified by IAM</small></div>
+                </div>
+              </div>
+              <p class="harp-flow-caption">The value remains encrypted in the incoming event payload. The authentication token proves the caller's identity; it does not contain the conversion value.</p>
+            </div>
+
+            <div class="harp-step-explorer">
+              <div class="harp-step-list" role="group" aria-label="Explore the seven processing steps">
+                <button class="harp-step is-active" type="button" data-harp-step="0" aria-pressed="true"><span>01</span><b>Receive encrypted value</b><small>Event data</small></button>
+                <button class="harp-step" type="button" data-harp-step="1" aria-pressed="false"><span>02</span><b>Read in sGTM</b><small>Custom variable</small></button>
+                <button class="harp-step" type="button" data-harp-step="2" aria-pressed="false"><span>03</span><b>Mint OIDC token</b><small>Google IAM</small></button>
+                <button class="harp-step" type="button" data-harp-step="3" aria-pressed="false"><span>04</span><b>Call protected function</b><small>Bearer authentication</small></button>
+                <button class="harp-step" type="button" data-harp-step="4" aria-pressed="false"><span>05</span><b>Verify and decrypt</b><small>Cloud Function</small></button>
+                <button class="harp-step" type="button" data-harp-step="5" aria-pressed="false"><span>06</span><b>Return numeric value</b><small>sGTM variable</small></button>
+                <button class="harp-step" type="button" data-harp-step="6" aria-pressed="false"><span>07</span><b>Send conversion signal</b><small>Google Ads tag</small></button>
+              </div>
+              <article class="harp-step-detail" aria-live="polite">
+                <p class="eyebrow" id="harp-step-count">STEP 01 / 07</p>
+                <h3 id="harp-step-title">The value arrives encrypted</h3>
+                <p id="harp-step-copy">The incoming request carries an AES-256 encrypted value in the encryptedValueEventData parameter. The plaintext value is not placed in this incoming event field.</p>
+                <span id="harp-step-why">WHY IT MATTERS · Sensitive transaction data is not sent as plaintext in the incoming tracking payload.</span>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="harp-decisions section-shell">
+          <div class="harp-section-head">
+            <div><p class="eyebrow">02 / THE ENGINEERING</p><h2>Security is not one feature.<br /><em>It is a chain of decisions.</em></h2></div>
+            <p>Each component has a defined job: protect the payload, authenticate the caller, control decryption and make the result usable by downstream tags.</p>
+          </div>
+          <div class="harp-decision-grid">
+            <article><span>01 / ENCRYPTION</span><h3>AES-256 payload</h3><p>The encrypted value is carried into sGTM as event data. The encryption origin and key provisioning remain implementation-specific and should be documented from the deployed setup.</p></article>
+            <article><span>02 / IDENTITY</span><h3>OIDC authentication</h3><p>The template uses getGoogleAuth and the IAM Service Account Credentials API to mint a Google-signed ID token with the Cloud Function URL as its audience.</p></article>
+            <article><span>03 / ACCESS CONTROL</span><h3>IAM-protected endpoint</h3><p>The function is deployed without unauthenticated access. Google Cloud verifies the caller and checks the relevant invocation permission before the function runs.</p></article>
+            <article><span>04 / DECRYPTION</span><h3>Controlled plaintext boundary</h3><p>The function decrypts the payload using its configured secret key and returns the numeric result to the sGTM template.</p></article>
+          </div>
+        </section>
+
+        <section class="harp-business">
+          <div class="section-shell harp-business-inner">
+            <div><p class="eyebrow">03 / WHY IT MATTERS</p><h2>Move beyond revenue.<br /><em>Make value more meaningful.</em></h2></div>
+            <div class="harp-business-copy">
+              <p>Two conversions with the same revenue can carry different commercial value. Profit-informed bidding can give advertising platforms a more useful signal, provided the business is comfortable with the value and data-sharing design.</p>
+              <div class="harp-outcome"><b>01</b><span><strong>More meaningful optimisation signals</strong><small>Use a business-defined value rather than treating every rupee of revenue as equal.</small></span></div>
+              <div class="harp-outcome"><b>02</b><span><strong>A protected incoming tracking path</strong><small>Keep the value encrypted in the incoming event payload and use authenticated decryption.</small></span></div>
+              <div class="harp-outcome"><b>03</b><span><strong>Reusable downstream activation</strong><small>Expose the numeric result as an sGTM variable for compatible conversion tags.</small></span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="harp-boundaries section-shell">
+          <div><p class="eyebrow">04 / SECURITY BOUNDARIES</p><h2>Clear about what is protected.</h2></div>
+          <div>
+            <p>Harpocrates protects the incoming tracking path by carrying the value encrypted and restricting access to the decryption service. The plaintext value is returned to sGTM and can then be sent to Google Ads as a conversion value. It is therefore not accurate to describe the value as hidden from the destination advertising platform.</p>
+            <p>The final technical documentation should specify where encryption occurs, how the secret key is stored and rotated, the Cloud Functions generation and its exact invoker role, plus timeout and failure behaviour. These details are deliberately not guessed here.</p>
+          </div>
+        </section>
+      </>
+    ) : (
+      <>
+        <section class="lab-detail-hero section-shell">
+          <a class="back-link" href="/engineering-lab/">← Back to Engg Solutions</a>
+          <p class="eyebrow">ENGG SOLUTIONS / BUILD 0{projectIndex + 1}</p>
+          <p class="lab-detail-category">{project.category}</p>
+          <h1>{project.name}<span>.</span></h1>
+          <p class="lab-detail-lede">{project.short}</p>
+          <div class="lab-detail-badges"><span>PERSONAL BUILD</span><span>MARKETING ENGINEERING</span><span>IMPLEMENTATION NOTES IN PROGRESS</span></div>
+        </section>
+        <section class="section-shell lab-detail-content">
+          <article class="lab-detail-block"><span class="eyebrow">01 / THE PROBLEM</span><h2>What this build addresses</h2><p>{project.problem}</p></article>
+          <article class="lab-detail-block"><span class="eyebrow">02 / THE APPROACH</span><h2>How the solution fits</h2><p>{project.approach}</p></article>
+          <article class="lab-detail-block"><span class="eyebrow">03 / CAPABILITIES</span><h2>What it enables</h2><ul>{project.capabilities.map((item) => <li>{item}</li>)}</ul></article>
+          <article class="lab-detail-block lab-detail-status"><span class="eyebrow">04 / IMPLEMENTATION NOTES</span><h2>Technical documentation</h2><p>{project.boundaries}</p><p class="lab-role-note">{project.role}</p></article>
+        </section>
+      </>
+    )}
+    <nav class="lab-project-pagination section-shell" aria-label="Solution navigation">
+      <a href={`/engineering-lab/${previous.slug}/`}><span>PREVIOUS SOLUTION</span><strong>← {previous.name}</strong></a>
+      <a href={`/engineering-lab/${next.slug}/`}><span>NEXT SOLUTION</span><strong>{next.name} →</strong></a>
     </nav>
   </main>
   <Footer />
 </BaseLayout>
+
+{isHarpocrates && (
+  <script>
+    const steps = [
+      { title: 'The value arrives encrypted', copy: 'The incoming request carries an AES-256 encrypted value in the encryptedValueEventData parameter. The plaintext value is not placed in this incoming event field.', why: 'WHY IT MATTERS · Sensitive transaction data is not sent as plaintext in the incoming tracking payload.' },
+      { title: 'The sGTM template reads the payload', copy: 'A custom server-side GTM variable reads encryptedValueEventData from the event data and prepares the encrypted payload for the protected service.', why: 'WHY IT MATTERS · The decryption workflow is encapsulated in a reusable server-side variable.' },
+      { title: 'Google IAM mints an identity token', copy: 'The template uses getGoogleAuth and the IAM Service Account Credentials API to mint a Google-signed OIDC ID token scoped to the Cloud Function URL.', why: 'WHY IT MATTERS · The request carries verifiable caller identity, separate from the encrypted business value.' },
+      { title: 'The template calls the protected function', copy: 'The encrypted payload is sent to the Cloud Function with the OIDC token in the Authorization: Bearer header. The endpoint does not allow unauthenticated invocation.', why: 'WHY IT MATTERS · The decryption endpoint is not left open to anonymous requests.' },
+      { title: 'Cloud Function verifies and decrypts', copy: 'Google Cloud checks the caller identity and invocation permission. The function then uses its configured secret key to decrypt the payload and return the result.', why: 'WHY IT MATTERS · Decryption takes place behind an authenticated cloud boundary.' },
+      { title: 'The numeric value returns to sGTM', copy: 'The template receives the function response and makes the decrypted result available as a number inside the server-side GTM environment.', why: 'WHY IT MATTERS · Downstream tags can use a consistent numeric variable instead of implementing their own decryption.' },
+      { title: 'Google Ads receives the conversion value', copy: 'A downstream Google Ads conversion tag can use the numeric variable as its conversion value, making the business-defined signal available for bidding and measurement.', why: 'WHY IT MATTERS · The destination platform receives the conversion value. The design protects the incoming path, not the value from the destination.' }
+    ];
+    const buttons = Array.from(document.querySelectorAll('[data-harp-step]'));
+    const count = document.querySelector('#harp-step-count');
+    const title = document.querySelector('#harp-step-title');
+    const copy = document.querySelector('#harp-step-copy');
+    const why = document.querySelector('#harp-step-why');
+    buttons.forEach((button) => button.addEventListener('click', () => {
+      const index = Number(button.dataset.harpStep);
+      const step = steps[index];
+      if (!step || !count || !title || !copy || !why) return;
+      buttons.forEach((item) => {
+        const active = item === button;
+        item.classList.toggle('is-active', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+      count.textContent = `STEP 0${index + 1} / 07`;
+      title.textContent = step.title;
+      copy.textContent = step.copy;
+      why.textContent = step.why;
+    }));
+  </script>
+)}
